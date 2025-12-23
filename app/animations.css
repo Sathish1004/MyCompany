@@ -1,0 +1,758 @@
+/* Futuristic Flowing Line Animations */
+
+/* Flowing line animation - horizontal */
+@keyframes flow-line-horizontal {
+  0% {
+    left: -100%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+/* Flowing line animation - vertical */
+@keyframes flow-line-vertical {
+  0% {
+    top: -100%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+/* Pulse glow effect */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(139, 92, 246, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.8);
+  }
+}
+
+@keyframes fade-in-3d {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) rotateX(-15deg) translateY(50px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+  }
+}
+
+@keyframes fade-out-3d {
+  0% {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(1000px) rotateX(15deg) translateY(-50px) scale(0.95);
+  }
+}
+
+/* Professional Flowing Lines - Always Animated */
+
+/* Continuous flowing line (always animating) */
+.flow-lines-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+.flow-lines-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(139, 92, 246, 0.8) 50%, 
+    transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+  animation: flow-line-horizontal 3s ease-in-out infinite;
+}
+
+/* All sides flowing lines - Always animating */
+.flow-lines-all {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Top line - always animating */
+.flow-lines-all::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(139, 92, 246, 0.6) 50%, 
+    transparent 100%);
+  pointer-events: none;
+  z-index: 10;
+  animation: flow-line-horizontal 4s ease-in-out infinite;
+}
+
+/* Bottom line - always animating */
+.flow-lines-all::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(139, 92, 246, 0.6) 50%, 
+    transparent 100%);
+  pointer-events: none;
+  z-index: 10;
+  animation: flow-line-horizontal 4s ease-in-out infinite;
+  animation-delay: 2s;
+  animation-direction: reverse;
+}
+
+/* Faster animation on hover */
+.flow-lines-all:hover::before {
+  animation-duration: 1.5s;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(139, 92, 246, 1) 50%, 
+    transparent 100%);
+}
+
+.flow-lines-all:hover::after {
+  animation-duration: 1.5s;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(139, 92, 246, 1) 50%, 
+    transparent 100%);
+}
+
+/* Vertical lines wrapper - Always animating */
+.flow-lines-vertical {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Left vertical line - always animating */
+.flow-lines-vertical::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -100%;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, 
+    transparent 0%, 
+    rgba(139, 92, 246, 0.6) 50%, 
+    transparent 100%);
+  pointer-events: none;
+  z-index: 10;
+  animation: flow-line-vertical 4s ease-in-out infinite;
+}
+
+/* Right vertical line - always animating */
+.flow-lines-vertical::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 100%;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, 
+    transparent 0%, 
+    rgba(139, 92, 246, 0.6) 50%, 
+    transparent 100%);
+  pointer-events: none;
+  z-index: 10;
+  animation: flow-line-vertical 4s ease-in-out infinite;
+  animation-delay: 2s;
+  animation-direction: reverse;
+}
+
+/* Faster animation on hover */
+.flow-lines-vertical:hover::before {
+  animation-duration: 1.5s;
+  background: linear-gradient(180deg, 
+    transparent 0%, 
+    rgba(139, 92, 246, 1) 50%, 
+    transparent 100%);
+}
+
+.flow-lines-vertical:hover::after {
+  animation-duration: 1.5s;
+  background: linear-gradient(180deg, 
+    transparent 0%, 
+    rgba(139, 92, 246, 1) 50%, 
+    transparent 100%);
+}
+
+/* 3D scroll animations */
+.scroll-fade-in-3d {
+  animation: fade-in-3d 0.8s ease-out forwards;
+}
+
+.scroll-fade-out-3d {
+  animation: fade-out-3d 0.8s ease-out forwards;
+}
+
+/* Grid pattern with flowing lines */
+.flow-grid-bg {
+  position: relative;
+}
+
+.flow-grid-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(90deg, rgba(139, 92, 246, 0.08) 1px, transparent 1px),
+    linear-gradient(rgba(139, 92, 246, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.flow-grid-bg:hover::before {
+  opacity: 1;
+}
+
+/* Particle effect background */
+@keyframes particle-float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate(10px, -10px) scale(1.1);
+    opacity: 0.6;
+  }
+}
+
+.neon-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.neon-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(139, 92, 246, 0.6);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.8);
+  animation: particle-float 3s ease-in-out infinite;
+}
+
+/* Border glow effect on hover */
+.flow-border-glow {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.flow-border-glow::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(45deg, 
+    rgba(139, 92, 246, 0.5),
+    rgba(167, 139, 250, 0.5),
+    rgba(139, 92, 246, 0.5));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(8px);
+}
+
+.flow-border-glow:hover::before {
+  opacity: 1;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Flowing line inside text outline on hover */
+.flow-text-outline {
+  position: relative;
+}
+
+.flow-text-outline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    transparent 40%,
+    rgba(139, 92, 246, 0.4) 50%,
+    transparent 60%,
+    transparent 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.group:hover .flow-text-outline::before {
+  opacity: 1;
+  animation: text-flow 2s linear infinite;
+}
+
+@keyframes text-flow {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+
+/* Complete 360-degree flowing lines for cards */
+.flow-lines-360 {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Top line - flows left to right */
+.flow-lines-360::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(139, 92, 246, 0.8) 50%, 
+    transparent 100%);
+  pointer-events: none;
+  z-index: 10;
+  animation: flow-top-line 4s ease-in-out infinite;
+}
+
+/* Bottom line - flows right to left */
+.flow-lines-360::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(139, 92, 246, 0.8) 50%, 
+    transparent 100%);
+  pointer-events: none;
+  z-index: 10;
+  animation: flow-bottom-line 4s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+/* Faster on hover */
+.flow-lines-360:hover::before {
+  animation-duration: 1.5s;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(139, 92, 246, 1) 50%, 
+    transparent 100%);
+}
+
+.flow-lines-360:hover::after {
+  animation-duration: 1.5s;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(139, 92, 246, 1) 50%, 
+    transparent 100%);
+}
+
+@keyframes flow-top-line {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes flow-bottom-line {
+  0% {
+    right: -100%;
+  }
+  100% {
+    right: 100%;
+  }
+}
+
+
+/* Vertical flowing lines to complete 360 effect */
+.flow-lines-360-vertical {
+  position: relative;
+}
+
+/* Left line - flows top to bottom */
+.flow-lines-360-vertical::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -100%;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, 
+    transparent 0%, 
+    rgba(139, 92, 246, 0.8) 50%, 
+    transparent 100%);
+  pointer-events: none;
+  z-index: 10;
+  animation: flow-left-line 4s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+/* Right line - flows bottom to top */
+.flow-lines-360-vertical::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -100%;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, 
+    transparent 0%, 
+    rgba(139, 92, 246, 0.8) 50%, 
+    transparent 100%);
+  pointer-events: none;
+  z-index: 10;
+  animation: flow-right-line 4s ease-in-out infinite;
+  animation-delay: 3s;
+}
+
+/* Faster on hover */
+.flow-lines-360-vertical:hover::before {
+  animation-duration: 1.5s;
+  background: linear-gradient(180deg, 
+    transparent 0%, 
+    rgba(139, 92, 246, 1) 50%, 
+    transparent 100%);
+}
+
+.flow-lines-360-vertical:hover::after {
+  animation-duration: 1.5s;
+  background: linear-gradient(180deg, 
+    transparent 0%, 
+    rgba(139, 92, 246, 1) 50%, 
+    transparent 100%);
+}
+
+@keyframes flow-left-line {
+  0% {
+    top: -100%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+@keyframes flow-right-line {
+  0% {
+    bottom: -100%;
+  }
+  100% {
+    bottom: 100%;
+  }
+}
+
+
+/* Bidirectional Scroll Animations - Fade in/out based on scroll direction */
+
+/* 3D Fade animations */
+@keyframes fade-in-up-3d {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) rotateX(10deg) translateY(50px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+  }
+}
+
+@keyframes fade-out-up-3d {
+  0% {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(1000px) rotateX(-10deg) translateY(-50px) scale(0.95);
+  }
+}
+
+/* Scroll-triggered animations */
+.scroll-animate {
+  opacity: 0;
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.scroll-animate.visible {
+  opacity: 1;
+  transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+}
+
+.scroll-animate.hidden {
+  opacity: 0;
+  transform: perspective(1000px) rotateX(-10deg) translateY(-50px) scale(0.95);
+}
+
+/* Smooth scroll fade */
+.scroll-fade {
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.scroll-fade.fade-out {
+  opacity: 0;
+  transform: translateY(-30px);
+}
+
+.scroll-fade.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* Professional Subtle Animations */
+
+/* Smooth hover lift with shadow */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.15);
+}
+
+/* Gradient shift animation */
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.gradient-animate {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+/* Subtle glow on hover */
+.glow-on-hover {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.glow-on-hover::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(45deg, rgba(59, 130, 246, 0.15), rgba(99, 102, 241, 0.15));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+  filter: blur(15px);
+}
+
+.glow-on-hover:hover::before {
+  opacity: 1;
+}
+
+/* Minimal glow for dark cards */
+.glow-minimal {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.glow-minimal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(99, 102, 241, 0.1)) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.glow-minimal:hover::before {
+  opacity: 1;
+}
+
+/* Shimmer effect */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 3s infinite;
+}
+
+/* Pulse animation */
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.pulse-subtle {
+  animation: pulse-subtle 3s ease-in-out infinite;
+}
+
+/* Float animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Fade in up on scroll */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Scale in on hover */
+.scale-hover {
+  transition: transform 0.3s ease;
+}
+
+.scale-hover:hover {
+  transform: scale(1.05);
+}
+
+/* Border gradient animation */
+@keyframes border-glow {
+  0%, 100% {
+    border-color: rgba(59, 130, 246, 0.3);
+  }
+  50% {
+    border-color: rgba(99, 102, 241, 0.6);
+  }
+}
+
+.border-glow-animate {
+  animation: border-glow 3s ease-in-out infinite;
+}
+
+/* Smooth color transition */
+.color-transition {
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Icon bounce on hover */
+.icon-bounce:hover {
+  animation: bounce 0.6s ease;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Rotate on hover */
+.rotate-hover {
+  transition: transform 0.3s ease;
+}
+
+.rotate-hover:hover {
+  transform: rotate(5deg);
+}
+
+
+/* Fade out content when it reaches header */
+.fade-on-scroll {
+  position: relative;
+}
+
+.fade-on-scroll::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(to bottom, 
+    rgba(249, 250, 251, 1) 0%,
+    rgba(249, 250, 251, 0.95) 20%,
+    rgba(249, 250, 251, 0.8) 40%,
+    rgba(249, 250, 251, 0.4) 70%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 20;
+}
